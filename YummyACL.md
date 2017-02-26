@@ -72,3 +72,12 @@ Example:
 		]
 	];
 
+## Exceptions
+
+**Cake\Network\Exception\InternalErrorException** 
+
+Generally you'll receive these if you have not correctly configured something. It should display a message indicating the necessary course of action to take.
+
+**Cake\Network\Exception\ForbiddenException** 
+
+This will only be thrown if no redirect path is configured in Auth or YummyAcl.
