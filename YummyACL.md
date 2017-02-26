@@ -16,7 +16,7 @@ YummyAcl requires a group. This is the value of the current users group (e.g. ad
 
 * **group (string|integer)**: the logged in users group (required)
 * **redirect (string)**: where to redirect to if user is forbidden (defaults: Auth.unauthorizedRedirect)
-* **config (boolean)**: if you are using a config file to define ACLs (defaults: false)
+* **config (boolean)**: whether to use a config file to define ACLs (defaults: false)
 
 ## Defining ACLs in your controller
 
