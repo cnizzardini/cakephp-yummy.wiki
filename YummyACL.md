@@ -36,7 +36,7 @@ In this example our application has 2 groups: admin and manager. We'll configure
 
 	}
 
-Here we use the wildcard (\*\) to indicate all users can login and logout. The admin and manager group can access view and edit, and only the admin group can add a new user. 
+The admin and manager group can access view and edit, and only the admin group can add a new user. We use the wildcard (\*\) to indicate all users can login and logout.
 
 You can set controller wide access levels through the YummyAcl->allow method.
 
