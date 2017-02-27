@@ -22,6 +22,8 @@ YummyAcl requires a group. This is the value of the current users group (e.g. ad
 
 ## Defining ACLs in your controller
 
+Use the YummyAcl->actions method to define ACLs on your controllers actions.
+
 Example:
 
 	public function beforeFilter(\Cake\Event\Event $event) {
