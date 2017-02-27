@@ -43,7 +43,7 @@ You can set controller wide access levels through the YummyAcl->allow method.
 	$this->YummyAcl->allow('*'); // allow all
 	$this->YummyAcl->allow(['Admin']); // allow all Admin
 
-The above configuration avoids the need to specify action level ACLs as they are down at the controller level.
+The above configuration avoids the need to specify action level ACLs as they are done at the controller level.
 
 ## Defining ACLs in a config file
 
