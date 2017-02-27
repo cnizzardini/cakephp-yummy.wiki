@@ -43,6 +43,8 @@ You can set controller wide access levels through the YummyAcl->allow method.
 	$this->YummyAcl->allow('*'); // allow all
 	$this->YummyAcl->allow(['Admin']); // allow all Admin
 
+The above configuration avoids the need to specify action level ACLs as they are down at the controller level.
+
 ## Defining ACLs in a config file
 
 You might not want to list your ACLs in each controller. If you would rather move these into a config, you can do so by creating a Yummy ACL config file. This works like many other CakePHP config files.
