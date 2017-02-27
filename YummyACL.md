@@ -47,9 +47,7 @@ The above configuration avoids the need to specify action level ACLs as they are
 
 ## Defining ACLs in a config file
 
-You might not want to list your ACLs in each controller. If you would rather move these into a config, you can do so by creating a Yummy ACL config file. This works like many other CakePHP config files.
-
-First YummyAcl must have config => true defined as a config option when loading the component.
+If you would rather specify ACLs in a cake config file you can do so by creating a config/yummy_acl.php file. Be sure YummyACL is set to config => true when you load the component.
 
 > File: config/yummy_acl.php
 
