@@ -27,21 +27,21 @@ In this example our application has 2 groups: admin and manager. We'll configure
 		parent::beforeFilter($event);
 
 		$this->YummyAcl->actions([
-		    'index' => ['admin',manager'],
-		    'edit' => ['admin','manager'],
-		    'add' => ['admin'],
+		    'index' => ['Admin',Manager'],
+		    'edit' => ['Admin','Manager'],
+		    'add' => ['Admin'],
 		    'login' => '*',
 		    'logout' => '*',
 		]);
 
 	}
 
-The admin and manager group can access view and edit, and only the admin group can add a new user. We use the wildcard (\*\) to indicate all users can login and logout.
+The Admin and Manager group can access view and edit, and only the Admin group can add a new user. We use the wildcard (\*\) to indicate all users can login and logout.
 
 You can set controller wide access levels through the YummyAcl->allow method.
 
-	$this->YummyAcl->allow('*'); // allow all user groups to all actions
-	$this->YummyAcl->allow(['admin']); // allow group admin access to all actions
+	$this->YummyAcl->allow('*'); // allow all
+	$this->YummyAcl->allow(['Admin']); // allow all Admin
 
 ## Defining ACLs in a config file
 
