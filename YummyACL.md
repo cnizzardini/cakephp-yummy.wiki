@@ -20,7 +20,7 @@ YummyAcl requires a group. This is the value of the current users group (e.g. ad
 
 ## Defining ACLs in your controller
 
-In this example our application has 2 groups: admin and manage. We'll configure ACLs for these groups within a UserController.
+In this example our application has 2 groups: admin and manager. We'll configure ACLs for these groups within a UserController.
 
 	public function beforeFilter(\Cake\Event\Event $event) {
 
