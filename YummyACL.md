@@ -30,6 +30,8 @@ Example:
 
 		parent::beforeFilter($event);
 
+		$this->YummyAcl->allow(['Root']);
+
 		$this->YummyAcl->actions([
 		    'index' => ['Admin',Manager'],
 		    'edit' => ['Admin','Manager'],
@@ -40,7 +42,7 @@ Example:
 
 	}
 
-The Admin and Manager group can access view and edit, while only the Admin group can add a new user. We use the wildcard (\*\) to indicate all users can login and logout.
+Root has access to all. Admin and Manager can access view and edit, while only Admin (and Root) can add a new user. We use the wildcard (\*\) to indicate all users can login and logout.
 
 You can set controller wide access levels through the YummyAcl->allow method.
 
@@ -64,10 +66,11 @@ Example:
 				'allow' => '*',
 			],
 			'User' => [
+				'allow' => ['Root'],
 				'actions' => [
-					'index' => ['admin','manager'],
-					'edit' => ['admin','manager'],
-					'add' => ['admin'],
+					'index' => ['Admin','Manager'],
+					'edit' => ['Admin','Manager'],
+					'add' => ['Admin'],
 					'login' => '*',
 					'logout' => '*',
 				]
