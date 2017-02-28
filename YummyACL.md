@@ -30,26 +30,20 @@ Example:
 
 		parent::beforeFilter($event);
 
-		$this->YummyAcl->allow(['Root']);
+		$this->YummyAcl->allow(['Root']); // allow all Root
 
 		$this->YummyAcl->actions([
-		    'index' => ['Admin',Manager'],
-		    'edit' => ['Admin','Manager'],
-		    'add' => ['Admin'],
-		    'login' => '*',
-		    'logout' => '*',
+		    'login' => '*', // allow all 
+		    'logout' => '*', // allow all 
+		    'index' => ['Admin',Manager'], // allow Admin + Manager
+		    'view' => ['Admin','Manager], // allow Admin + Manager
+		    'edit' => ['Admin'], // allow Admin
+		    //'add' only root can access add - we don't have to define it as an action
 		]);
 
 	}
 
-Root has access to all. Admin and Manager can access view and edit, while only Admin (and Root) can add a new user. We use the wildcard (\*\) to indicate all users can login and logout.
-
-You can set controller wide access levels through the YummyAcl->allow method.
-
-	$this->YummyAcl->allow('*'); // allow all
-	$this->YummyAcl->allow(['Admin']); // allow all Admin
-
-The above configuration avoids the need to specify action level ACLs as they are done at the controller level.
+We use the wildcard (\*\) to indicate all users can login and logout. Otherwise we pass in an array of allowed groups. The gotcha from the example above is if you don't define an action it will deny by default, except for groups allowed at the controller level (i.e. Root).
 
 ## Defining ACLs in a config file
 
@@ -68,11 +62,11 @@ Example:
 			'User' => [
 				'allow' => ['Root'],
 				'actions' => [
-					'index' => ['Admin','Manager'],
-					'edit' => ['Admin','Manager'],
-					'add' => ['Admin'],
 					'login' => '*',
 					'logout' => '*',
+					'index' => ['Admin','Manager'],
+					'view' => ['Admin','Manager'],
+					'edit' => ['Admin'],
 				]
 			]
 		]
