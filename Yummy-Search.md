@@ -6,6 +6,7 @@ Load YummySearch in any method where you want to add search functionality to you
 
 Example:
 
+```php
         // load component
         $this->loadComponent('Yummy.YummySearch',[
             'model' => 'ModelName',
@@ -16,16 +17,17 @@ Example:
         
         // call paginate
         $results = $this->paginate($this->ModelName);
-
+```
 In your view file call the Yummy Search Helper to display the search UI.
 
 Example:
 
+```php
         <?php
             $this->helpers()->load('Yummy.YummySearch');
             echo $this->YummySearch->basicForm();
         ?>
-
+```
 Finally you will need to include a small JavaScript file:
 
 	<script src="/yummy/js/yummy-search.js"></script>
@@ -35,6 +37,7 @@ Finally you will need to include a small JavaScript file:
 All fields in the base model and its associations are searchable by default. You can limit whats displayed by setting entire models and their fields to either allow or deny.
 
 Example:
+```php
         $this->loadComponent('Yummy.YummySearch',[
             'model' => 'Users',
             //'operators' => ['match' => 'Matching'],
@@ -47,7 +50,7 @@ Example:
                 'UserGroups' => ['id']
             ]
         ]);
-
+```
 In this example we limit the searchable fields to Users name and type, UserOrganizations name and status. We deny searching on all UserPasswords fields and on the UserGroups id field.
 
 ## Setting which operators are displayed
@@ -71,12 +74,12 @@ You can configure which operators are displayed. By default the following operat
 * Not Exact Match performs !=
 
 Example:
-
+```php
         $this->loadComponent('Yummy.YummySearch',[
             'model' => 'ModelName',
             'operators' => ['matching' => 'Matching', 'not_matching' => 'Not Matching'],
         ]);
-
+```
 ## Changing the layout of YummySearchHelper
 
 The YummySearchHelper uses bootstrap classes to build its interface. You can load in your own element to match the style of your theme. To do this copy the [Yummy Search Element](https://github.com/cnizzardini/cakephp-yummy/blob/master/src/Template/Element/YummySearch/basic-form.ctp) in your applications src/Template/Element directory.
@@ -84,7 +87,7 @@ The YummySearchHelper uses bootstrap classes to build its interface. You can loa
 You can modify all HTML elements in there and attributes to suite your needs. Howver, this may break the JavaScript code. To ensure compatibility leave all yummy-search-* classes in your custom element. Once your custom element has been built, you need to reference it with YummySearchHelper.
 
 Example:
-
+```php
         <?php
             $this->helpers()->load('Yummy.YummySearch');
             echo $this->YummySearch->basicForm([
