@@ -6,4 +6,6 @@ Load the Yummy plugin in your applications boostrap file. Yummy makes use of its
 
 `File: config/bootstrap.php`
 
-`Plugin::load('Yummy', ['bootstrap' => false, 'routes' => true]);`
+```php
+Plugin::load('Yummy', ['bootstrap' => false, 'routes' => true]);
+```
