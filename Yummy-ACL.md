@@ -37,7 +37,7 @@ Example:
 		$this->YummyAcl->actions([
 		    'login' => '*', // allow all 
 		    'logout' => '*', // allow all 
-		    'index' => ['Admin',Manager'], // allow Admin + Manager
+		    'index' => ['Admin','Manager'], // allow Admin + Manager
 		    'view' => ['Admin','Manager], // allow Admin + Manager
 		    'edit' => ['Admin'], // allow Admin
 		    //'add' only root can access add - we don't have to define it as an action
