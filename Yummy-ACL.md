@@ -8,10 +8,11 @@ Load YummyAcl in your applications AppController.
 
 Example:
 
+```php
 	$this->loadComponent('Yummy.YummyAcl',[
 	    'group' => $this->Auth->user('group'),
 	]);
-
+```
 YummyAcl requires a group. This is the value of the current users group (e.g. admin group). Typically this is stored in the Auth Component, but you could read it in from the session or some other means.
 
 ### Config Options
@@ -26,6 +27,7 @@ Use the YummyAcl->actions method to define ACLs on your controllers actions.
 
 Example:
 
+```php
 	public function beforeFilter(\Cake\Event\Event $event) {
 
 		parent::beforeFilter($event);
@@ -42,7 +44,7 @@ Example:
 		]);
 
 	}
-
+```
 We use the wildcard (\*\) to indicate all users can login and logout. Otherwise we pass in an array of allowed groups. The gotcha from the example above is if you don't define an action it will deny by default, except for groups allowed at the controller level (i.e. Root).
 
 ## Defining ACLs in a config file
@@ -53,7 +55,7 @@ If you would rather specify ACLs in a cake config file you can do so by creating
 
 Example:
 
-
+```php
 	return [
 		'YummyAcl' =>[
 			'Dashboard' => [
@@ -71,7 +73,7 @@ Example:
 			]
 		]
 	];
-
+```
 ## Exceptions
 
 **Cake\Network\Exception\InternalErrorException** 
