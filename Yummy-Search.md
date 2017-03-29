@@ -12,6 +12,14 @@ Example:
         'model' => 'ModelName',
     ]);
 
+    // any additional things you want to add to the paginator component 
+    // such as sorting, limits, contains, conditions etc..
+    $this->paginate = [
+        'contain' => [
+            'hasOneAssociation'
+        ]
+    ];
+
     // call search
     $this->YummySearch->search();
         
