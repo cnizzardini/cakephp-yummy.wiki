@@ -1,11 +1,25 @@
-Welcome to Yummy Documentation.
+# Installation
 
-### Configuration
+Install through composer, configure in seconds.
 
-Load the Yummy plugin in your applications boostrap file. Yummy makes use of its own  routes file so you'll need to set route => true.
+```
+composer require cnizzardini/cakephp-yummy
+```
 
-`File: config/bootstrap.php`
+Load plugin in `config/bootstrap.php`
 
 ```php
 Plugin::load('Yummy', ['bootstrap' => false, 'routes' => true]);
+```
+
+# Usage
+
+[Yummy Search Documentation](https://github.com/cnizzardini/cakephp-yummy/wiki/Yummy-ACL)
+
+[Yummy ACL Documentation](https://github.com/cnizzardini/cakephp-yummy/wiki/Yummy-Search)
+
+For baking templates
+
+```
+bin/cake bake template <ControllerName> -t Yummy
 ```
