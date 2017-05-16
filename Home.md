@@ -1,6 +1,6 @@
 # Installation
 
-Install through composer, configure in seconds.
+Install through composer, load in bootstrap, done.
 
 ```
 composer require cnizzardini/cakephp-yummy
