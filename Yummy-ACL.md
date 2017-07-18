@@ -49,7 +49,11 @@ We use the wildcard (\*\) to indicate all users can login and logout. Otherwise 
 
 ## Defining ACLs in a config file
 
-If you would rather specify ACLs in a cake config file you can do so by creating a config/yummy_acl.php file. Be sure YummyACL is set to config => true when you load the component.
+If you would rather specify ACLs in a cake config file you can do so by creating a config/yummy_acl.php file. 
+
+Be sure YummyACL is set to config => true when you load the component and load the config in your bootstrap.php file:
+
+> Configure::load('yummy_acl', 'default', false);
 
 > File: config/yummy_acl.php
 
