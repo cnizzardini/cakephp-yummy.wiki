@@ -54,7 +54,7 @@ If you would rather specify ACLs in a cake config file you can do so by creating
 ```php
 	$this->loadComponent('Yummy.YummyAcl',[
 	    'group' => $this->Auth->user('group'),
-	    'config' => true,
+	    'use_config_file' => true,
 	]);
 ```
 
