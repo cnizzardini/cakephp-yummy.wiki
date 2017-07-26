@@ -19,7 +19,7 @@ YummyAcl requires a group. This is the value of the current users group (e.g. ad
 
 * **group (string|integer)**: the logged in users group (required)
 * **redirect (string)**: where to redirect to if user is forbidden (defaults: Auth.unauthorizedRedirect)
-* **config (boolean)**: whether to use a config file to define ACLs (defaults: false)
+* **use_config_file (boolean)**: whether to use a config file to define ACLs (defaults: false)
 
 ## Defining ACLs in your controller
 
@@ -49,7 +49,7 @@ We use the wildcard (\*\) to indicate all users can login and logout. Otherwise 
 
 ## Defining ACLs in a config file
 
-If you would rather specify ACLs in a cake config file you can do so by creating a config/yummy_acl.php file and loading the component with config => true.
+If you would rather specify ACLs in a cake config file you can do so by creating a config/yummy_acl.php file and loading the component with use_config_file => true.
 
 ```php
 	$this->loadComponent('Yummy.YummyAcl',[
