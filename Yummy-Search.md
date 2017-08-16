@@ -16,7 +16,7 @@ Example:
     // such as sorting, limits, contains, conditions etc..
     $this->paginate = [
         'contain' => [
-            'hasOneAssociation'
+            'ModelName'
         ]
     ];
 
@@ -57,6 +57,8 @@ Example:
             'UserPasswords' => '*',
             'UserGroups' => ['id']
         ]
+        // you can also just deny all models, YummySearch looks at allow rules before deny rules
+        // 'deny' => '*'
     ]);
 ```
 In this example we limit the searchable fields to Users name and type, UserOrganizations name and status. We deny searching on all UserPasswords fields and on the UserGroups id field.
