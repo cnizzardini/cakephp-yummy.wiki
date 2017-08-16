@@ -102,6 +102,7 @@ Example:
             'element' => 'yummy-search-custom',
         ]);
     ?>
+```
 
 ## JavaScript Event listeners
 
@@ -113,7 +114,7 @@ When a search field is changed a custom event called "yummySearchFieldChange" is
 
 Here is an example using jQuery, but you can use whatever library or no library. This takes all date and timestamp fields and adds the bootstrap datepicker to them.
 
-```
+```javascript
     document.addEventListener('yummySearchFieldChange', function(e){
         switch(e.detail.dataType){
             case 'date':
