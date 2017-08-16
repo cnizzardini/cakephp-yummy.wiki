@@ -113,25 +113,25 @@ When a search field is changed a custom event called "yummySearchFieldChange" is
 
 Here is an example using jQuery, but you can use whatever library or no library. This takes all date and timestamp fields and adds the bootstrap datepicker to them.
 
-```javascript
-        document.addEventListener('yummySearchFieldChange', function(e){
-            switch(e.detail.dataType){
-                case 'date':
-                case 'timestamp':
-                    $(e.detail.input).datetimepicker({
-                        format: 'YYYY-MM-DD',
-                    });
-                    $(e.detail.operator).find('option[value="containing"]').attr('disabled',true);
-                    $(e.detail.operator).find('option[value="not_containing"]').attr('disabled',true);
-                    $(e.detail.operator).val('matching');
-                    break;
-                default:
-                    try{
-                        $(e.detail.input).datetimepicker('destroy');
-                    }
-                    catch(e){
-                        
-                    }
-            }
-        }, false);
+```
+    document.addEventListener('yummySearchFieldChange', function(e){
+        switch(e.detail.dataType){
+            case 'date':
+            case 'timestamp':
+                $(e.detail.input).datetimepicker({
+                    format: 'YYYY-MM-DD',
+                });
+                $(e.detail.operator).find('option[value="containing"]').attr('disabled',true);
+                $(e.detail.operator).find('option[value="not_containing"]').attr('disabled',true);
+                $(e.detail.operator).val('matching');
+                break;
+            default:
+                try{
+                    $(e.detail.input).datetimepicker('destroy');
+                }
+                catch(e){
+
+                }
+        }
+    }, false);
 ```
