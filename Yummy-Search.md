@@ -88,7 +88,7 @@ Example:
         'operators' => ['matching' => 'Matching', 'not_matching' => 'Not Matching'],
     ]);
 ```
-## Changing the layout of YummySearchHelper
+## Changing the layout of YummySearchHelper (optional)
 
 The YummySearchHelper uses bootstrap classes to build its interface. You can load in your own element to match the style of your theme. To do this copy the [Yummy Search Element](https://github.com/cnizzardini/cakephp-yummy/blob/master/src/Template/Element/YummySearch/basic-form.ctp) in your applications src/Template/Element directory.
 
@@ -104,13 +104,13 @@ Example:
     ?>
 ```
 
-## JavaScript Event listeners
+## JavaScript Event listeners (optional)
 
 When a search field is changed a custom event called "yummySearchFieldChange" is dispatched. You can attach an event listener to do things like change input columns to datepickers. This will pass over an event object. You'll want to look at the e.detail object which contains:
 
 * dataType: (string) date, string, integer, etc.
 * input: (dom object) the search element, the first drop down in the row
-* operator: (dom bject) the operator element, the second drop down in the row
+* operator: (dom object) the operator element, the second drop down in the row
 
 Here is an example using jQuery, but you can use whatever library or no library. This takes all date and timestamp fields and adds the bootstrap datepicker to them.
 
