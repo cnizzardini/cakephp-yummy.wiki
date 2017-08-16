@@ -36,7 +36,7 @@ Example:
         echo $this->YummySearch->basicForm();
     ?>
 ```
-Finally you will need to include a small JavaScript file:
+Finally you will need to include a small JavaScript file, this is generic JS, no frameworks or libraries are used.
 
 	<script src="/yummy/js/yummy-search.js"></script>
 
@@ -102,3 +102,36 @@ Example:
             'element' => 'yummy-search-custom',
         ]);
     ?>
+
+## JavaScript Event listeners
+
+When a search field is changed a custom event called "yummySearchFieldChange" is dispatched. You can attach an event listener to do things like change input columns to datepickers. This will pass over an event object. You'll want to look at the e.detail object which contains:
+
+* dataType: (string) date, string, integer, etc.
+* input: (dom object) the search element, the first drop down in the row
+* operator: (dom bject) the operator element, the second drop down in the row
+
+Here is an example using jQuery, but you can use whatever library or no library. This takes all date and timestamp fields and adds the bootstrap datepicker to them.
+
+```javascript
+        document.addEventListener('yummySearchFieldChange', function(e){
+            switch(e.detail.dataType){
+                case 'date':
+                case 'timestamp':
+                    $(e.detail.input).datetimepicker({
+                        format: 'YYYY-MM-DD',
+                    });
+                    $(e.detail.operator).find('option[value="containing"]').attr('disabled',true);
+                    $(e.detail.operator).find('option[value="not_containing"]').attr('disabled',true);
+                    $(e.detail.operator).val('matching');
+                    break;
+                default:
+                    try{
+                        $(e.detail.input).datetimepicker('destroy');
+                    }
+                    catch(e){
+                        
+                    }
+            }
+        }, false);
+```
