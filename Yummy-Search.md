@@ -41,7 +41,9 @@ Example:
 ```
 Finally you will need to include a small JavaScript file, this is generic JS, no frameworks or libraries are used.
 
-	<script src="/yummy/js/yummy-search.js"></script>
+```html
+<script src="/yummy/js/yummy-search.js"></script>
+```
 
 ## Setting which fields are searchable
 
