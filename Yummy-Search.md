@@ -2,9 +2,9 @@ Welcome to the YummySearch documentation. This is a rudimentary search component
 
 A compromise that was made is that you must use the [Cake Query Builder](https://book.cakephp.org/3.0/en/orm/query-builder.html). It was much easier to search on deep associations using [matching](https://book.cakephp.org/3.0/en/orm/query-builder.html#filtering-by-associated-data) over using the simple paginator array format.
 
-## Configuration
+## Configuration (3 easy steps)
 
-Load YummySearch in any method where you want to add search functionality to your paginated table. You can replace this with your own (read further down).
+**Step 1:** Load YummySearch in any method where you want to add search functionality to your paginated table. You can replace this with your own (read further down).
 
 Example:
 
@@ -29,7 +29,8 @@ $q = $this->YummySearch->search($query);
 // call paginate
 $results = $this->paginate($q);
 ```
-In your view file call the Yummy Search Helper to display the search UI.
+
+**Step 2:** In your view file call the Yummy Search Helper to display the search UI.
 
 Example:
 
@@ -39,11 +40,13 @@ Example:
     echo $this->YummySearch->basicForm();
 ?>
 ```
-Finally you will need to include a small JavaScript file, this is generic JS, no frameworks or libraries are used.
+**Last Step: ** Finally you will need to include a small JavaScript file, this is generic JS, no frameworks or libraries are used.
 
 ```html
 <script src="/yummy/js/yummy-search.js"></script>
 ```
+
+But wait, you can do more!
 
 ## Setting which fields are searchable
 
