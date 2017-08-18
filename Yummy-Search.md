@@ -81,16 +81,22 @@ In this example we limit the searchable fields to Users name and type, UserOrgan
 ```php
 $this->loadComponent('Yummy.YummySearch',[
 
-    // required
+    // Required
     'model' => 'YourModelName', 
 
-    // set to true if your table names are singular (default: false)
+    // Set to true if your table names are singular (default: false)
     'singular_names' => false, 
 
-    // how deep should we search for relations (default: 3)   
+    // How deep should we search for relations (default: 3)   
     'max_recursion' => 3,
 
-    // what type of relations should we include as search options, options below are the defaults
+    /**
+     * What type of relations should we include as search options: 
+     * HasOne (default)
+     * BelongsTo (default)
+     * HasMany
+     * BelongsToMany (not yet tested but let me know if it works!)
+    **/     
     'associations' => [
         'HasOne', 'BelongsTo'
     ],
