@@ -11,7 +11,7 @@ Example:
 ```php
     // load component
     $this->loadComponent('Yummy.YummySearch',[
-        'model' => 'ModelName',
+        'model' => 'ModelName', // required
     ]);
 
     // any additional things you want to add to the paginator component 
@@ -66,33 +66,38 @@ Example:
 ```
 In this example we limit the searchable fields to Users name and type, UserOrganizations name and status. We deny searching on all UserPasswords fields and on the UserGroups id field.
 
-## Setting which operators are displayed
+## Other Settingss
 
-You can configure which operators are displayed. By default the following operators are displayed:
-
-            [
-                'containing' => 'Containing',
-                'not_containing' => 'Not Containing',
-                'greater_than' => 'Greater than',
-                'less_than' => 'Less than',
-                'matching' => 'Exact Match',
-                'not_matching' => 'Not Exact Match',
-            ]
-
-* Containing performs SQL LIKE '%%' search
-* Not Containing performs SQL NOT LIKE '%%' search
-* Greater than performs SQL >
-* Less than performs SQL <
-* Exact Match performs SQL =
-* Not Exact Match performs !=
-
-Example:
 ```php
-    $this->loadComponent('Yummy.YummySearch',[
-        'model' => 'ModelName',
-        'operators' => ['matching' => 'Matching', 'not_matching' => 'Not Matching'],
-    ]);
-```
+$this->loadComponent('Yummy.YummySearch',[
+
+    // required
+    'model' => 'ModelName', 
+
+    // set to true if your table names are singular (default: false)
+    'singular_names' => true, 
+
+    // how deep should we search for relations (default: 3)   
+    'max_recursion' => 3,
+
+    // what type of relations should we include as search options, options below are the defaults
+    'associations' => [
+        'HasOne', 'BelongsTo'
+    ],
+
+    // you can customize which operators are displayed and their display name, but you must use the keys below
+    'operators' => [
+        [
+            'containing' => 'Containing', // Containing performs SQL LIKE '%%' search
+            'not_containing' => 'Not Containing', // Not Containing performs SQL NOT LIKE '%%' search
+            'greater_than' => 'Greater than', // Greater than performs SQL >
+            'less_than' => 'Less than', // Less than performs SQL <
+            'matching' => 'Exact Match', // Exact Match performs SQL =
+            'not_matching' => 'Not Exact Match', // Not Exact Match performs !=
+        ]
+    ]
+]);
+
 ## Changing the layout of YummySearchHelper (optional)
 
 The YummySearchHelper uses bootstrap classes to build its interface. You can load in your own element to match the style of your theme. To do this copy the [Yummy Search Element](https://github.com/cnizzardini/cakephp-yummy/blob/master/src/Template/Element/YummySearch/basic-form.ctp) in your applications src/Template/Element directory.
