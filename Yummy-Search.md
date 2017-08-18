@@ -9,35 +9,35 @@ Load YummySearch in any method where you want to add search functionality to you
 Example:
 
 ```php
-    // load component
-    $this->loadComponent('Yummy.YummySearch',[
-        'model' => 'ModelName', // required
-    ]);
+// load component
+$this->loadComponent('Yummy.YummySearch',[
+    'model' => 'ModelName', // required
+]);
 
-    // any additional things you want to add to the paginator component 
-    // such as sorting, limits, contains, conditions etc..
-    $query = $this->Invoices->find()->contain([
-        'Customers',
-        'Items' => [
-            'ItemsCost'
-        ]
-    ]);
+// any additional things you want to add to the paginator component 
+// such as sorting, limits, contains, conditions etc..
+$query = $this->Invoices->find()->contain([
+    'Customers',
+    'Items' => [
+        'ItemsCost'
+    ]
+]);
 
-    // call search
-    $q = $this->YummySearch->search($query);
-        
-    // call paginate
-    $results = $this->paginate($q);
+// call search
+$q = $this->YummySearch->search($query);
+    
+// call paginate
+$results = $this->paginate($q);
 ```
 In your view file call the Yummy Search Helper to display the search UI.
 
 Example:
 
 ```php
-    <?php
-        $this->helpers()->load('Yummy.YummySearch');
-        echo $this->YummySearch->basicForm();
-    ?>
+<?php
+    $this->helpers()->load('Yummy.YummySearch');
+    echo $this->YummySearch->basicForm();
+?>
 ```
 Finally you will need to include a small JavaScript file, this is generic JS, no frameworks or libraries are used.
 
@@ -49,20 +49,20 @@ All fields in the base model and its associations are searchable by default. You
 
 Example:
 ```php
-    $this->loadComponent('Yummy.YummySearch',[
-        'model' => 'Users',
-        //'operators' => ['match' => 'Matching'],
-        'allow' => [
-            'Users' => ['name','type'],
-            'UserOrganizations' => ['name','status'],
-        ],
-        'deny' => [
-            'UserPasswords' => '*',
-            'UserGroups' => ['id']
-        ]
-        // you can also just deny all models, YummySearch looks at allow rules before deny rules
-        // 'deny' => '*'
-    ]);
+$this->loadComponent('Yummy.YummySearch',[
+    'model' => 'Users',
+    //'operators' => ['match' => 'Matching'],
+    'allow' => [
+        'Users' => ['name','type'],
+        'UserOrganizations' => ['name','status'],
+    ],
+    'deny' => [
+        'UserPasswords' => '*',
+        'UserGroups' => ['id']
+    ]
+    // you can also just deny all models, YummySearch looks at allow rules before deny rules
+    // 'deny' => '*'
+]);
 ```
 In this example we limit the searchable fields to Users name and type, UserOrganizations name and status. We deny searching on all UserPasswords fields and on the UserGroups id field.
 
@@ -107,12 +107,7 @@ You can modify all HTML elements in there and attributes to suite your needs. Ho
 
 Example:
 ```php
-    <?php
-        $this->helpers()->load('Yummy.YummySearch');
-        echo $this->YummySearch->basicForm([
-            'element' => 'yummy-search-custom',
-        ]);
-    ?>
+
 ```
 
 ## JavaScript Event listeners (optional)
