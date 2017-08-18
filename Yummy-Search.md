@@ -40,7 +40,7 @@ Example:
     echo $this->YummySearch->basicForm();
 ?>
 ```
-**Last Step: ** Finally you will need to include a small JavaScript file, this is generic JS, no frameworks or libraries are used.
+**Last Step:** Finally you will need to include a small JavaScript file, this is generic JS, no frameworks or libraries are used.
 
 ```html
 <script src="/yummy/js/yummy-search.js"></script>
