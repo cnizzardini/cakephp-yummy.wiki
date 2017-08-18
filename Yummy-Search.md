@@ -97,6 +97,7 @@ $this->loadComponent('Yummy.YummySearch',[
         ]
     ]
 ]);
+```
 
 ## Changing the layout of YummySearchHelper (optional)
 
