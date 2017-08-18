@@ -112,7 +112,12 @@ You can modify all HTML elements in there and attributes to suite your needs. Ho
 
 Example:
 ```php
-
+<?php
+    $this->helpers()->load('Yummy.YummySearch');
+    echo $this->YummySearch->basicForm([
+        'element' => 'yummy-search-custom',
+    ]);
+?>
 ```
 
 ## JavaScript Event listeners (optional)
