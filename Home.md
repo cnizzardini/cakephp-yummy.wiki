@@ -14,9 +14,9 @@ Plugin::load('Yummy', ['bootstrap' => false, 'routes' => true]);
 
 # Usage
 
-[Yummy Search Documentation](https://github.com/cnizzardini/cakephp-yummy/wiki/Yummy-ACL)
+[Yummy Search Documentation](https://github.com/cnizzardini/cakephp-yummy/wiki/Yummy-Search)
 
-[Yummy ACL Documentation](https://github.com/cnizzardini/cakephp-yummy/wiki/Yummy-Search)
+[Yummy ACL Documentation](https://github.com/cnizzardini/cakephp-yummy/wiki/Yummy-Acl)
 
 For baking templates
 
