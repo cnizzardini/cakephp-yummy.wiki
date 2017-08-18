@@ -101,7 +101,10 @@ $this->loadComponent('Yummy.YummySearch',[
         'HasOne', 'BelongsTo'
     ],
 
-    // you can customize which operators are displayed and their display name, but you must use the keys below
+    /**
+     * Customize which operators are displayed and their display name, 
+     * but be sure to maintain the array keys listed below!
+    **/
     'operators' => [
         [
             'containing' => 'Containing', // Containing performs SQL LIKE '%%' search
