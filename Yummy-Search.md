@@ -4,7 +4,7 @@ A compromise that was made is that you must use the [Cake Query Builder](https:/
 
 ## Configuration
 
-Load YummySearch in any method where you want to add search functionality to your paginated table.
+Load YummySearch in any method where you want to add search functionality to your paginated table. You can replace this with your own (read further down).
 
 Example:
 
