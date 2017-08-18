@@ -55,18 +55,23 @@ All fields in the base model and its associations are searchable by default. You
 Example:
 ```php
 $this->loadComponent('Yummy.YummySearch',[
+
     'model' => 'Users',
-    //'operators' => ['match' => 'Matching'],
+
+    // allow takes precedence over deny
     'allow' => [
         'Users' => ['name','type'],
         'UserOrganizations' => ['name','status'],
     ],
+
+    // remember allow takes precedence over everything in deny
     'deny' => [
         'UserPasswords' => '*',
         'UserGroups' => ['id']
-    ]
-    // you can also just deny all models, YummySearch looks at allow rules before deny rules
-    // 'deny' => '*'
+    ],
+
+    // you can also just deny all models
+    'deny' => '*'
 ]);
 ```
 In this example we limit the searchable fields to Users name and type, UserOrganizations name and status. We deny searching on all UserPasswords fields and on the UserGroups id field.
