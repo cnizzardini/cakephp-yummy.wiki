@@ -1,4 +1,6 @@
-Welcome to the YummySearch documentation. This is a rudimentary search component designed to work with CakePHPs Paginator component and ORM. It supports searching the base model as well as HasOne and BelongsTo associations only.
+Welcome to the YummySearch documentation. This is a rudimentary search component designed to work with CakePHPs Paginator component and ORM. It supports searching the base model and other associations such as HasOne, BelongsTo, and HasMany. Other Associations have not been tested yet.
+
+A compromise that was made is that you must use the [Cake Query Builder](https://book.cakephp.org/3.0/en/orm/query-builder.html). It was much easier to search on deep associations using [matching](https://book.cakephp.org/3.0/en/orm/query-builder.html#filtering-by-associated-data) over using the simple paginator array format.
 
 ## Configuration
 
@@ -14,17 +16,18 @@ Example:
 
     // any additional things you want to add to the paginator component 
     // such as sorting, limits, contains, conditions etc..
-    $this->paginate = [
-        'contain' => [
-            'ModelName'
+    $query = $this->Invoices->find()->contain([
+        'Customers',
+        'Items' => [
+            'ItemsCost'
         ]
-    ];
+    ]);
 
     // call search
-    $this->YummySearch->search();
+    $q = $this->YummySearch->search($query);
         
     // call paginate
-    $results = $this->paginate($this->ModelName);
+    $results = $this->paginate($q);
 ```
 In your view file call the Yummy Search Helper to display the search UI.
 
