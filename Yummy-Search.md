@@ -84,11 +84,11 @@ $this->loadComponent('Yummy.YummySearch',[
     // Required
     'model' => 'YourModelName', 
 
-    // Set to true if your table names are singular (default: false)
-    'singular_names' => false, 
+    // Set to true if your table names are singular
+    'singular_names' => false, // (default: false)
 
-    // How deep should we search for relations (default: 3)   
-    'max_recursion' => 3,
+    // How deep should we search for associations to include as search options 
+    'max_recursion' => 3, // (default: 3)   
 
     /**
      * What type of relations should we include as search options: 
