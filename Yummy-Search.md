@@ -138,9 +138,10 @@ Example:
 
 When a search field is changed a custom event called "yummySearchFieldChange" is dispatched. You can attach an event listener to do things like change input columns to datepickers. This will pass over an event object. You'll want to look at the e.detail object which contains:
 
-* dataType: (string) date, string, integer, etc.
-* input: (dom object) the search element, the first drop down in the row
+* field: (dom object) the search element, the first drop down in the row
+* dataType: (string) the data type of the field: date, string, integer, etc.
 * operator: (dom object) the operator element, the second drop down in the row
+* input: (dom object) the variable input (search parameter)
 
 Here is an example using jQuery, but you can use whatever library or no library. This takes all date and timestamp fields and adds the bootstrap datepicker to them.
 
