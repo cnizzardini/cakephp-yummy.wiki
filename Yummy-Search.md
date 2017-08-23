@@ -9,18 +9,16 @@ A compromise that was made is that you must use the [Cake Query Builder](https:/
 Example:
 
 ```php
-// load component
-$this->loadComponent('Yummy.YummySearch',[
-    'model' => 'ModelName', // required
-]);
-
-// any additional things you want to add to the paginator component 
-// such as sorting, limits, contains, conditions etc..
 $query = $this->Invoices->find()->contain([
     'Customers',
     'Items' => [
         'ItemsCost'
     ]
+]);
+
+// load component
+$this->loadComponent('Yummy.YummySearch',[
+    'query' => $query, // Cake\ORM\Query object is required
 ]);
 
 // call search
@@ -56,7 +54,7 @@ Example:
 ```php
 $this->loadComponent('Yummy.YummySearch',[
 
-    'model' => 'Users',
+    'query' => $query,
 
     // allow takes precedence over deny
     'allow' => [
@@ -82,23 +80,39 @@ In this example we limit the searchable fields to Users name and type, UserOrgan
 $this->loadComponent('Yummy.YummySearch',[
 
     // Required
-    'model' => 'YourModelName', 
+    'query' => $query, 
 
-    // Set to true if your table names are singular
-    'singular_names' => false, // (default: false)
+    'allow' => [
+        'Organization' => [
+            // change how the column appears in the search UI (i.e. make human readable)
+            'name' => 'Vendor',
 
-    // How deep should we search for associations to include as search options 
-    'max_recursion' => 3, // (default: 3)   
+            // no changes made so current_status will appears as "Current Status" in UI
+            'current_status'
+        ],
+        
+        /**
+         * You can put stuff inside columns element, not required but eventually 
+         * we'll have settings at the model level
+         */
+        'Invoice' => [
+            'columns' => [
+                // change how the column appears in the search UI
+                'created' => 'Payment Period', 
 
-    /**
-     * What type of relations should we include as search options: 
-     * HasOne (default)
-     * BelongsTo (default)
-     * HasMany
-     * BelongsToMany (not yet tested but let me know if it works!)
-    **/     
-    'associations' => [
-        'HasOne', 'BelongsTo'
+                // here we did make any changes to payment_date so it will appears as "Payment Date" in UI.
+                'payment_date',
+
+                // we can specify a drop down using _options as well as set a human readable name
+                'yyyy' => [
+                    'niceName' => 'Year',
+                    '_options' => ['2017','2016','2015','2014']
+                ]
+            ]
+        ],
+
+        // many times you don't need all that fancy stuff, a simple array still works
+        'Property' => ['name','contact'],
     ],
 
     /**
@@ -114,7 +128,10 @@ $this->loadComponent('Yummy.YummySearch',[
             'matching' => 'Exact Match', // SQL =
             'not_matching' => 'Not Exact Match', // SQL !=
         ]
-    ]
+    ],
+
+    // Only set this if the base model you're searching on is different from the controller
+    'model' => false, // (default: your controllers model)
 ]);
 ```
 
@@ -139,9 +156,11 @@ Example:
 When a search field is changed a custom event called "yummySearchFieldChange" is dispatched. You can attach an event listener to do things like change input columns to datepickers. This will pass over an event object. You'll want to look at the e.detail object which contains:
 
 * field: (dom object) the search element, the first drop down in the row
-* dataType: (string) the data type of the field: date, string, integer, etc.
 * operator: (dom object) the operator element, the second drop down in the row
 * input: (dom object) the variable input (search parameter)
+* dataType: (string) the data type of the field: date, string, integer, etc.
+* items: (array) an array of items if _options was used in YummySearch config
+* value: (string) on page reload if a default was selected this will be passed over in the event
 
 Here is an example using jQuery, but you can use whatever library or no library. This takes all date and timestamp fields and adds the bootstrap datepicker to them.
 
