@@ -175,7 +175,8 @@ When a search field is changed a custom event called "yummySearchFieldChange" is
 * input: (dom object) the variable input (search parameter)
 * dataType: (string) the data type of the field: date, string, integer, etc.
 * items: (array) an array of items if _options was used in YummySearch config
-* value: (string) on page reload if a default was selected this will be passed over in the event
+* prevValue: (string|null) on page reload if a default was selected this will be passed over in the event
+* prevOperator: (string|null) on page reload if a default was selected this will be passed over in the event
 
 Here is an example using jQuery, but you can use whatever library or no library. This takes all date and timestamp fields and adds the bootstrap datepicker to them.
 
