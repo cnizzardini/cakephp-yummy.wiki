@@ -196,21 +196,13 @@ document.addEventListener('yummySearchFieldChange', function(e){
             $(e.detail.operator).find('option[value="containing"]').attr('disabled',true);
             $(e.detail.operator).find('option[value="not_containing"]').attr('disabled',true);
             $(e.detail.operator).val('matching');
-            break;
-        // create a Yes, No dropdown for booleans
-        case 'boolean':
-            $(e.detail.input).hide().attr('disabled',true);
-            var dropdown = '<select name="YummySearch[search][]" class="form-control border-input yummy-search">';
-            dropdown+= '<option value=""></option>';
-            if (e.detail.value == 0) {
-                dropdown+= '<option value="1">Yes</option>';
-                dropdown+= '<option value="0" selected="selected">Yes</option>';
-            } else if (e.detail.value == 1) {
-                dropdown+= '<option value="1" selected="selected">Yes</option>';
-                dropdown+= '<option value="0">Yes</option>';
+
+            if (e.detail.prevOperator !== null) {
+                $(e.detail.operator).val(e.detail.prevOperator);
+            } else {
+                $(e.detail.operator).val('matching');
             }
-            dropdown+= '</select>';
-            $(e.detail.input).parent().append(dropdown);
+
             break;
         // create a dropdown if _options was used in Yummy config
         case 'list':
