@@ -137,7 +137,9 @@ $this->loadComponent('Yummy.YummySearch',[
             'containing' => 'Containing', // SQL LIKE '%%'
             'not_containing' => 'Not Containing', // SQL NOT LIKE '%%'
             'greater_than' => 'Greater than', // SQL >
+            'greater_than_or_equal' => 'Greater than', // SQL >=
             'less_than' => 'Less than', // SQL <
+            'less_than_or_equal' => 'Less than', // SQL <=
             'matching' => 'Exact Match', // SQL =
             'not_matching' => 'Not Exact Match', // SQL !=
         ]
