@@ -177,24 +177,64 @@ When a search field is changed a custom event called "yummySearchFieldChange" is
 Here is an example using jQuery, but you can use whatever library or no library. This takes all date and timestamp fields and adds the bootstrap datepicker to them.
 
 ```javascript
-    document.addEventListener('yummySearchFieldChange', function(e){
-        switch(e.detail.dataType){
-            case 'date':
-            case 'timestamp':
-                $(e.detail.input).datetimepicker({
-                    format: 'YYYY-MM-DD',
-                });
-                $(e.detail.operator).find('option[value="containing"]').attr('disabled',true);
-                $(e.detail.operator).find('option[value="not_containing"]').attr('disabled',true);
-                $(e.detail.operator).val('matching');
-                break;
-            default:
-                try{
-                    $(e.detail.input).datetimepicker('destroy');
-                }
-                catch(e){
+document.addEventListener('yummySearchFieldChange', function(e){
 
+    $(e.detail.input).show().attr('disabled',false);
+    $(e.detail.input).parent().find('select').remove();
+
+    switch(e.detail.dataType){
+        // add bootstrap date picker
+        case 'date':
+        case 'timestamp':
+            $(e.detail.input).datetimepicker({
+                format: 'YYYY-MM-DD',
+            });
+            $(e.detail.operator).find('option[value="containing"]').attr('disabled',true);
+            $(e.detail.operator).find('option[value="not_containing"]').attr('disabled',true);
+            $(e.detail.operator).val('matching');
+            break;
+        // create a Yes, No dropdown for booleans
+        case 'boolean':
+            $(e.detail.input).hide().attr('disabled',true);
+            var dropdown = '<select name="YummySearch[search][]" class="form-control border-input yummy-search">';
+            dropdown+= '<option value=""></option>';
+            if (e.detail.value == 0) {
+                dropdown+= '<option value="1">Yes</option>';
+                dropdown+= '<option value="0" selected="selected">Yes</option>';
+            } else if (e.detail.value == 1) {
+                dropdown+= '<option value="1" selected="selected">Yes</option>';
+                dropdown+= '<option value="0">Yes</option>';
+            }
+            dropdown+= '</select>';
+            $(e.detail.input).parent().append(dropdown);
+            break;
+        // create a dropdown if _options was used in Yummy config
+        case 'list':
+            $(e.detail.input).hide().attr('disabled',true);
+            $(e.detail.operator).val('matching');
+            var dropdown = '<select name="YummySearch[search][]" class="form-control border-input yummy-search">';
+            dropdown+= '<option value=""></option>';
+            for (var i=0; i<e.detail.items.length; i++) {
+                if (e.detail.value == e.detail.items[ i ]){
+                    dropdown+= '<option value="' + e.detail.items[ i ] + '" selected="selected">' + e.detail.items[ i ] + '</option>';
+                } else {
+                    dropdown+= '<option value="' + e.detail.items[ i ] + '">' + e.detail.items[ i ] + '</option>';
                 }
-        }
-    }, false);
+            }
+            dropdown+= '</select>';
+            $(e.detail.input).parent().append(dropdown);
+            
+            break;
+        // default to using standard text input
+        default:
+            $(e.detail.operator).find('option').attr('disabled',false);
+            $(e.detail.operator).val('containing');
+            try{
+                $(e.detail.input).datetimepicker('destroy');
+            }
+            catch(e){
+                
+            }
+    }
+}, false);
 ```
