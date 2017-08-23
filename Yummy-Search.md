@@ -64,7 +64,9 @@ $this->loadComponent('Yummy.YummySearch',[
 
     // remember allow takes precedence over everything in deny
     'deny' => [
+        // deny the entire model
         'UserPasswords' => '*',
+        // deny a specific field
         'UserGroups' => ['id']
     ],
 
