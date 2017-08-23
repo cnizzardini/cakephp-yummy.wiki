@@ -86,13 +86,19 @@ $this->loadComponent('Yummy.YummySearch',[
 
     'allow' => [
         'Organization' => [
-            // change how the column appears in the search UI (i.e. make human readable)
+            /**
+             * Change how the column appears in the search UI 
+             * (i.e. make human readable)
+             */
             'name' => 'Vendor',
 
-            // no changes made so current_status will appears as "Current Status" in UI
+            /**
+             * No changes made so current_status will appears as 
+             * "Current Status" in UI
+             */
             'current_status'
         ],
-        
+
         /**
          * You can put stuff inside columns element, not required but eventually 
          * we'll have settings at the model level
@@ -102,10 +108,14 @@ $this->loadComponent('Yummy.YummySearch',[
                 // change how the column appears in the search UI
                 'created' => 'Payment Period', 
 
-                // here we did make any changes to payment_date so it will appears as "Payment Date" in UI.
+                // defaults to "Payment Date" in UI.
                 'payment_date',
 
-                // we can specify a drop down using _options as well as set a human readable name
+                /**
+                 * Specify a drop down using _options as well as set a human 
+                 * readable name. Use JavaScript event listeners to show 
+                 * these options.
+                 */
                 'yyyy' => [
                     'niceName' => 'Year',
                     '_options' => ['2017','2016','2015','2014']
@@ -113,7 +123,7 @@ $this->loadComponent('Yummy.YummySearch',[
             ]
         ],
 
-        // many times you don't need all that fancy stuff, a simple array still works
+        // Don't need all that fancy stuff? A simple array still works.
         'Property' => ['name','contact'],
     ],
 
@@ -132,7 +142,7 @@ $this->loadComponent('Yummy.YummySearch',[
         ]
     ],
 
-    // Only set this if the base model you're searching on is different from the controller
+    // Only set if the base model is different from the controller
     'model' => false, // (default: your controllers model)
 ]);
 ```
