@@ -117,7 +117,7 @@ $this->loadComponent('Yummy.YummySearch',[
                  * these options.
                  */
                 'yyyy' => [
-                    'niceName' => 'Year',
+                    '_niceName' => 'Year',
                     '_options' => ['2017','2016','2015','2014']
                 ]
             ]
