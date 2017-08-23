@@ -74,9 +74,10 @@ $this->loadComponent('Yummy.YummySearch',[
     'deny' => '*'
 ]);
 ```
-In this example we limit the searchable fields to Users name and type, UserOrganizations name and status. We deny searching on all UserPasswords fields and on the UserGroups id field.
 
 ## Other Settings
+
+We can change the name of fields in UI, add dropdowns (with use of JavaScript event handler), and change the type of operators displayed in the search UI.
 
 ```php
 $this->loadComponent('Yummy.YummySearch',[
