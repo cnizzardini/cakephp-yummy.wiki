@@ -131,7 +131,7 @@ $this->loadComponent('Yummy.YummySearch',[
     /**
      * Customize which operators are displayed and their display name, 
      * but be sure to maintain the array keys listed below!
-    **/
+     */
     'operators' => [
         [
             'containing' => 'Containing', // SQL LIKE '%%'
@@ -144,9 +144,10 @@ $this->loadComponent('Yummy.YummySearch',[
             'not_matching' => 'Not Exact Match', // SQL !=
         ]
     ],
-
-    // Only set if the base model is different from the controller 
-    // avoids error: Base table or view not found
+    /**
+     * Only set if the base model is different from the controller,  
+     * avoids error: Base table or view not found
+     */
     'model' => false, // (default: your controllers model)
 ]);
 ```
