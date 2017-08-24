@@ -145,7 +145,8 @@ $this->loadComponent('Yummy.YummySearch',[
         ]
     ],
 
-    // Only set if the base model is different from the controller
+    // Only set if the base model is different from the controller avoids error: Base table or view not found
+    // avoids error: Base table or view not found
     'model' => false, // (default: your controllers model)
 ]);
 ```
