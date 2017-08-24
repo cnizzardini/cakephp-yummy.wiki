@@ -187,33 +187,39 @@ document.addEventListener('yummySearchFieldChange', function(e){
 
     $(e.detail.input).show().attr('disabled',false);
     $(e.detail.input).parent().find('select').remove();
-
+    
     switch(e.detail.dataType){
-        // add bootstrap date picker
+        /**
+         * Date/Timestamp: bootstrap datetimepicker
+         */
         case 'date':
         case 'timestamp':
             $(e.detail.input).datetimepicker({
-                format: 'YYYY-MM-DD',
+                format: 'YYYY-MM-DD'
             });
             $(e.detail.operator).find('option[value="containing"]').attr('disabled',true);
             $(e.detail.operator).find('option[value="not_containing"]').attr('disabled',true);
-            $(e.detail.operator).val('matching');
 
             if (e.detail.prevOperator !== null) {
                 $(e.detail.operator).val(e.detail.prevOperator);
             } else {
                 $(e.detail.operator).val('matching');
             }
-
+            
             break;
-        // create a dropdown if _options was used in Yummy config
+        case 'boolean':
+            // you can create a radio or checkbox here
+            break;
+        /**
+         * List: custom dropdown
+         */
         case 'list':
             $(e.detail.input).hide().attr('disabled',true);
-            $(e.detail.operator).val('matching');
+            
             var dropdown = '<select name="YummySearch[search][]" class="form-control border-input yummy-search">';
             dropdown+= '<option value=""></option>';
             for (var i=0; i<e.detail.items.length; i++) {
-                if (e.detail.value == e.detail.items[ i ]){
+                if (e.detail.prevValue === e.detail.items[ i ]){
                     dropdown+= '<option value="' + e.detail.items[ i ] + '" selected="selected">' + e.detail.items[ i ] + '</option>';
                 } else {
                     dropdown+= '<option value="' + e.detail.items[ i ] + '">' + e.detail.items[ i ] + '</option>';
@@ -222,8 +228,13 @@ document.addEventListener('yummySearchFieldChange', function(e){
             dropdown+= '</select>';
             $(e.detail.input).parent().append(dropdown);
             
+            if (e.detail.prevOperator !== null) {
+                $(e.detail.operator).val(e.detail.prevOperator);
+            } else {
+                $(e.detail.operator).val('matching');
+            }
+            
             break;
-        // default to using standard text input
         default:
             $(e.detail.operator).find('option').attr('disabled',false);
             $(e.detail.operator).val('containing');
