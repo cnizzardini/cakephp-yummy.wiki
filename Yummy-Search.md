@@ -238,7 +238,6 @@ document.addEventListener('yummySearchFieldChange', function(e){
             break;
         default:
             $(e.detail.operator).find('option').attr('disabled',false);
-            $(e.detail.operator).val('containing');
             try{
                 $(e.detail.input).datetimepicker('destroy');
             }
