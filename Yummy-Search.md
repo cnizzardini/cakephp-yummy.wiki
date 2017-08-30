@@ -115,10 +115,11 @@ $this->loadComponent('Yummy.YummySearch',[
                 /**
                  * Specify a drop down using _options as well as set a human 
                  * readable name. Use JavaScript event listeners to show 
-                 * these options.
+                 * these options. Set _default => true to set a default search column.
                  */
                 'yyyy' => [
                     '_niceName' => 'Year',
+                    '_default' => true,
                     '_options' => ['2017','2016','2015','2014']
                 ]
             ]
