@@ -1,6 +1,6 @@
 Welcome to the YummySearch documentation. This is a rudimentary search component designed to work with CakePHPs [Paginator Component](https://book.cakephp.org/3.0/en/controllers/components/pagination.html) and Cake\ORM\Query. It supports searching the base model and other associations such as HasOne, BelongsTo, and HasMany. Other Associations have not been tested yet.
 
-A compromise that was made is that you must use [Cake Query Builder](https://book.cakephp.org/3.0/en/orm/query-builder.html). It was much easier to search on deep associations using [matching](https://book.cakephp.org/3.0/en/orm/query-builder.html#filtering-by-associated-data) over using the simple paginator array format. It should work with any database that CakePHP supports. To date Yummy Search has only been tested with MySQL/MariaDb.
+You must use [Cake Query Builder](https://book.cakephp.org/3.0/en/orm/query-builder.html). It was much easier to search on deep associations using [matching](https://book.cakephp.org/3.0/en/orm/query-builder.html#filtering-by-associated-data) over using the simple paginator array format. It should work with any database that CakePHP supports. To date Yummy Search has only been tested with MySQL/MariaDb.
 
 ## Configuration (3 easy steps)
 
