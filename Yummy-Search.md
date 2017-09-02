@@ -4,7 +4,7 @@ You must use [Cake Query Builder](https://book.cakephp.org/3.0/en/orm/query-buil
 
 ## Configuration (3 easy steps)
 
-**Step 1:** Load YummySearch in any method where you want to add search functionality to your paginated table. You can replace this with your own (read further down).
+**Step 1:** Load YummySearch in any method where you want to add search functionality to your paginated table.
 
 Example:
 
