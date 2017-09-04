@@ -251,4 +251,7 @@ document.addEventListener('yummySearchFieldChange', function(e){
             }
     }
 }, false);
+
+    YummySearch.load(); // call this to initiate event dispatchers  
+
 ```
