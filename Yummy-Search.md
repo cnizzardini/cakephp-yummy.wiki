@@ -150,6 +150,11 @@ $this->loadComponent('Yummy.YummySearch',[
      * avoids error: Base table or view not found
      */
     'model' => false, // (default: your controllers model)
+    /**
+     * Set this to that data source your table exists in, 
+     * only needed if your using non-default data source.
+     */
+    'dataSource' => 'default', // (default: 'default')
 ]);
 ```
 
