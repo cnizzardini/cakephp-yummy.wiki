@@ -13,7 +13,7 @@ $this->loadComponent('Yummy.YummyAcl',[
     'group' => $this->Auth->user('group'),
 ]);
 ```
-YummyAcl requires a group. This is the value of the current users group (e.g. admin group). Typically this is stored in the Auth Component, but you could read it in from the session or some other means.
+YummyAcl requires a group. This is the value of the current users group (i.e. admin group). Typically this is stored in the Auth Component, but you could read it in from the session or some other means.
 
 ### Config Options
 
