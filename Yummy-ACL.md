@@ -45,7 +45,7 @@ public function beforeFilter(\Cake\Event\Event $event) {
 
 }
 ```
-We use the wildcard (\*\) to indicate all users can login and logout. Otherwise we pass in an array of allowed groups. The gotcha from the example above is if you don't define an action it will deny by default, except for groups allowed at the controller level (i.e. Root).
+We use the wildcard (\*\) to indicate all users can login and logout. Otherwise we pass in an array of allowed groups.
 
 ## Defining ACLs in a config file
 
