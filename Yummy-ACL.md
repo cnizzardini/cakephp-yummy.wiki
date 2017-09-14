@@ -32,6 +32,10 @@ public function beforeFilter(\Cake\Event\Event $event) {
 
     parent::beforeFilter($event);
 
+    /**
+     * Root will have access to all actions, even those 
+     * that are not explicitly defined below 
+     */
     $this->YummyAcl->allow(['Root']); // allow all Root
 
     $this->YummyAcl->actions([
@@ -40,9 +44,7 @@ public function beforeFilter(\Cake\Event\Event $event) {
         'index' => ['Admin','Manager'], // allow Admin + Manager
         'view' => ['Admin','Manager'], // allow Admin + Manager
         'edit' => ['Admin'], // allow Admin
-        //'add' only root can access add - we don't have to define it as an action
     ]);
-
 }
 ```
 We use the wildcard (\*\) to indicate all users can login and logout. Otherwise we pass in an array of allowed groups.
