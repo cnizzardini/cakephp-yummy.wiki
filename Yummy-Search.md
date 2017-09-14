@@ -145,11 +145,13 @@ $this->loadComponent('Yummy.YummySearch',[
             'not_eq' => 'Not Exact Match', // SQL !=
         ]
     ],
+
     /**
      * Only set if the base model is different from the controller,  
      * avoids error: Base table or view not found
      */
     'model' => false, // (default: your controllers model)
+
     /**
      * Set this to that data source your table exists in, 
      * only needed if your using non-default data source.
