@@ -186,7 +186,7 @@ When a search field is changed a custom event called "yummySearchFieldChange" is
 * prevValue: (string|null) on page reload if a default was selected this will be passed over in the event
 * prevOperator: (string|null) on page reload if a default was selected this will be passed over in the event
 
-Here is an example using jQuery, but you can use whatever library or no library. This takes all date and timestamp fields and adds the bootstrap datepicker to them. Remember, your event listeners must be included AFTER yummy-search.js to work properly.
+Here is an example using jQuery, but you can use whatever library or no library. Remember, your event listeners must be included AFTER yummy-search.js to work properly.
 
 ```javascript
 document.addEventListener('yummySearchFieldChange', function(e){
