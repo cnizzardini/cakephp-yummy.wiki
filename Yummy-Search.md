@@ -77,7 +77,7 @@ $this->loadComponent('Yummy.YummySearch',[
 
 ## Other Settings
 
-We can change the name of fields in the UI, add dropdowns (with use of JavaScript event handler), and change the type of operators displayed in the search UI.
+We can change the name of fields in the UI, add dropdowns (with use of the yummy-search.js event handler), and change the type of operators displayed in the search UI.
 
 ```php
 $this->loadComponent('Yummy.YummySearch',[
