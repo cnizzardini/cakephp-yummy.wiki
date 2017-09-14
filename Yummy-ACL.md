@@ -38,6 +38,9 @@ public function beforeFilter(\Cake\Event\Event $event) {
      */
     $this->YummyAcl->allow(['Root']); // allow all Root
 
+    /**
+     * Define your controllers actions
+     */
     $this->YummyAcl->actions([
         'login' => '*', // allow all 
         'logout' => '*', // allow all 
