@@ -176,7 +176,7 @@ Example:
 
 ## JavaScript Event listeners (optional)
 
-When a search field is changed a custom event called "yummySearchFieldChange" is dispatched. You can attach an event listener to do things like change input columns to datepickers. This will pass over an event object. You'll want to look at the e.detail object which contains:
+When a search field is changed a custom event called "yummySearchFieldChange" is dispatched. You can attach an event listener to do things like change text inputs to datepickers or swap out text inputs with select inputs using the _options setting that was explained earlier. Your event listener will receive an event object from yummySearchFieldChange. You'll want to look at the e.detail object which contains:
 
 * field: (dom object) the search element, the first drop down in the row
 * operator: (dom object) the operator element, the second drop down in the row
