@@ -56,7 +56,7 @@ We use the wildcard (\*\) to indicate all users can login and logout. Otherwise 
 
 ## Defining ACLs in a config file
 
-If you would rather specify ACLs in a cake config file you can do so by creating a config/yummy_acl.php file and loading the component with use_config_file => true. Using a config file has many benefits over scattering ACLs across many controllers. It's easier to manage, you can use a caching engine for performance, and you'll have a nice history of ACL chances over time in your version control solution.
+If you would rather specify ACLs in a cake config file you can do so by creating a config/yummy_acl.php file and loading the component with use_config_file => true. Using a config file has many benefits over scattering ACLs across many controllers. It's easier to manage, you can use a caching engine for performance, and you'll have a nice history of ACL changes over time in your version control.
 
 ```php
 $this->loadComponent('Yummy.YummyAcl',[
