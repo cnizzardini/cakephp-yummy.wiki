@@ -33,13 +33,15 @@ public function beforeFilter(\Cake\Event\Event $event) {
     parent::beforeFilter($event);
 
     /**
-     * Root will have access to all actions, even those 
-     * that are not explicitly defined below 
+     * Use the allow method to define controller-wide ACLs.
+     * In this example Root will have access to all actions, 
+     * even those that are not explicitly defined below 
      */
-    $this->YummyAcl->allow(['Root']); // allow all Root
+    $this->YummyAcl->allow(['Root']);
 
     /**
-     * Define your controllers actions
+     * Use the actions method to define which groups can 
+     * access a specific action
      */
     $this->YummyAcl->actions([
         'login' => '*', // allow all 
