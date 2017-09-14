@@ -162,7 +162,7 @@ $this->loadComponent('Yummy.YummySearch',[
 
 ## Changing the layout of YummySearchHelper (optional)
 
-The YummySearchHelper uses bootstrap classes to build its interface. You can load in your own element to match the style of your theme. To do this copy the [Yummy Search Element](https://github.com/cnizzardini/cakephp-yummy/blob/master/src/Template/Element/YummySearch/basic-form.ctp) in your applications src/Template/Element directory.
+The YummySearchHelper uses bootstrap classes to build its interface. You can load your own custom CakePHP element to match the style of your desired theme. To do this copy the [Yummy Search Element](https://github.com/cnizzardini/cakephp-yummy/blob/master/src/Template/Element/YummySearch/basic-form.ctp) into your applications src/Template/Element directory.
 
 You can modify all HTML elements in there and attributes to suite your needs. Howver, this may break the JavaScript code. To ensure compatibility leave all yummy-search-* classes in your custom element. Once your custom element has been built, you need to reference it with YummySearchHelper.
 
