@@ -168,10 +168,22 @@ To ensure compatibility leave all yummy-search-* classes in your custom element.
 
 Example:
 ```php
-    $this->helpers()->load('Yummy.YummySearch');
-    echo $this->YummySearch->basicForm([
-        'element' => 'yummy-search-custom',
-    ]);
+$this->helpers()->load('Yummy.YummySearch');
+echo $this->YummySearch->basicForm([
+    'element' => 'yummy-search-custom',
+]);
+```
+
+By default YummySearch will use inline styles to toggle the visibility of the plus/minus add row buttons. If you'd rather use classes or have a strict content security policy (e.g. ```style-src 'self'```) that requires classes you can define those like so:
+
+```php
+$this->helpers()->load('Yummy.YummySearch');
+echo $this->YummySearch->basicForm([
+    'classes' => [
+        'hide' => 'hide',
+        'show' => 'show'
+    ]
+]);
 ```
 
 ## JavaScript Event listeners (optional)
