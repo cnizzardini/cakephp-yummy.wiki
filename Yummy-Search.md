@@ -180,8 +180,8 @@ By default YummySearch will use inline styles to toggle the visibility of the pl
 $this->helpers()->load('Yummy.YummySearch');
 echo $this->YummySearch->basicForm([
     'classes' => [
-        'hide' => 'hide',
-        'show' => 'show'
+        'hide' => 'hide-class-name',
+        'show' => 'show-class-name'
     ]
 ]);
 ```
