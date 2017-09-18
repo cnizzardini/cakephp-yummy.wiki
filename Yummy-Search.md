@@ -157,6 +157,12 @@ $this->loadComponent('Yummy.YummySearch',[
      * only needed if your using non-default data source.
      */
     'dataSource' => 'default', // (default: 'default')
+
+    /**
+     * Whether YummySearch UI will group columns under their 
+     * table using <optgroup> elements in the select element.
+     */
+    'selectGroups' => false, // (default: true)
 ]);
 ```
 
