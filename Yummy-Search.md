@@ -227,7 +227,7 @@ document.addEventListener('yummySearchFieldChange', function(e){
             if (e.detail.prevOperator !== null) {
                 $(e.detail.operator).val(e.detail.prevOperator);
             } else {
-                $(e.detail.operator).val('matching');
+                $(e.detail.operator).val('like');
             }
             
             break;
@@ -255,7 +255,7 @@ document.addEventListener('yummySearchFieldChange', function(e){
             if (e.detail.prevOperator !== null) {
                 $(e.detail.operator).val(e.detail.prevOperator);
             } else {
-                $(e.detail.operator).val('matching');
+                $(e.detail.operator).val('eq');
             }
             
             break;
