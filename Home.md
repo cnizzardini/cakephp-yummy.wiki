@@ -12,7 +12,7 @@ Load plugin in `config/bootstrap.php`
 Plugin::load('Yummy', ['bootstrap' => false, 'routes' => true]);
 ```
 
-# Usage
+# Documenation
 
 [Yummy Search Documentation](https://github.com/cnizzardini/cakephp-yummy/wiki/Yummy-Search)
 
