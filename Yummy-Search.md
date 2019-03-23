@@ -276,3 +276,13 @@ document.addEventListener('yummySearchFieldChange', function(e){
 YummySearch.load();
 
 ```
+
+## Exceptions
+
+This component has some custom [exceptions](https://github.com/cnizzardini/cakephp-yummy/tree/master/src/Exception/YummySearch) which can be thrown in certain cases.
+
+**ConfigurationException** Thrown if YummySearch is missing requirements. For instance, not having Paginator will throw this exception.
+
+**QueryException** Thrown if Query condition data is invalid, such as missing an operator.
+
+**SchemaException** Thrown if YummySearch cannot determine associations.
