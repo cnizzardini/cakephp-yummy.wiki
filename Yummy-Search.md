@@ -1,6 +1,6 @@
-Welcome to the YummySearch documentation. This is a search component designed to work with CakePHPs [Paginator Component](https://book.cakephp.org/3.0/en/controllers/components/pagination.html) and Cake\ORM\Query. It supports searching the base model and other associations such as HasOne, BelongsTo, and HasMany. Other Associations have not been tested yet.
+Welcome to the YummySearch documentation. This is a search component designed to work with the CakePHP [Paginator Component](https://book.cakephp.org/3.0/en/controllers/components/pagination.html) and Cake\ORM\Query. It supports searching the base model and other associations such as HasOne, BelongsTo, and HasMany. Other Associations have not been tested yet.
 
-You must use [Cake Query Builder](https://book.cakephp.org/3.0/en/orm/query-builder.html). It was much easier to search on deep associations using [matching](https://book.cakephp.org/3.0/en/orm/query-builder.html#filtering-by-associated-data) over using the simple paginator array format. It should work with any database that CakePHP supports. To date Yummy Search has only been tested with MySQL/MariaDb.
+You must use [Cake Query Builder](https://book.cakephp.org/3.0/en/orm/query-builder.html). It was much easier to search on deep associations using [matching](https://book.cakephp.org/3.0/en/orm/query-builder.html#filtering-by-associated-data) over using the simple paginator array format. It should work with any database that CakePHP supports. To date, Yummy Search has only been tested with MySQL/MariaDb.
 
 ## Configuration (3 easy steps)
 
@@ -18,7 +18,11 @@ $query = $this->Invoices->find()->contain([
 
 // load component
 $this->loadComponent('Yummy.YummySearch',[
-    'query' => $query, // Cake\ORM\Query object is required
+    'query' => $query,
+    'allow' => [
+        'Customers.email' => ['name' => 'Customer Email Address'],
+        'Items.name' => ['name' => 'Item'],
+    ]
 ]);
 
 // call search
@@ -46,38 +50,9 @@ Example:
 
 But wait, you can do more!
 
-## Setting which fields are searchable
+## Additional Settings
 
-All fields in the base model and its associations are searchable by default. You can limit whats displayed by setting entire models and their fields to either allow or deny.
-
-Example:
-```php
-$this->loadComponent('Yummy.YummySearch',[
-
-    'query' => $query,
-
-    // allow takes precedence over deny
-    'allow' => [
-        'Users' => ['name','type'],
-        'UserOrganizations' => ['name','status'],
-    ],
-
-    // remember allow takes precedence over everything in deny
-    'deny' => [
-        // deny the entire model
-        'UserPasswords' => '*',
-        // deny a specific field
-        'UserGroups' => ['id']
-    ],
-
-    // you can also just deny all models
-    'deny' => '*'
-]);
-```
-
-## Other Settings
-
-We can change the name of fields in the UI, add dropdowns (with use of the yummy-search.js event handler), and change the type of operators displayed in the search UI.
+Add dropdowns (with use of the yummy-search.js event handler), and change the type of operators displayed in the search UI.
 
 ```php
 $this->loadComponent('Yummy.YummySearch',[
@@ -86,47 +61,16 @@ $this->loadComponent('Yummy.YummySearch',[
     'query' => $query, 
 
     'allow' => [
-        'Organization' => [
-            /**
-             * Change how the column appears in the search UI 
-             * (i.e. make human readable)
-             */
+        'Organization.name' => [
             'name' => 'Vendor',
-
-            /**
-             * No changes made so current_status will appears as 
-             * "Current Status" in UI
-             */
-            'current_status'
+            'group' => 'Organization',
         ],
-
-        /**
-         * You can put stuff inside columns element, not required but eventually 
-         * we'll have settings at the model level
-         */
-        'Invoice' => [
-            'columns' => [
-                // change how the column appears in the search UI
-                'created' => 'Payment Period', 
-
-                // defaults to "Payment Date" in UI.
-                'payment_date',
-
-                /**
-                 * Specify a drop down using _options as well as set a human 
-                 * readable name. Use JavaScript event listeners to show 
-                 * these options. Set _default => true to set a default search column.
-                 */
-                'yyyy' => [
-                    '_niceName' => 'Year',
-                    '_default' => true,
-                    '_options' => ['2017','2016','2015','2014']
-                ]
-            ]
-        ],
-
-        // Don't need all that fancy stuff? A simple array still works.
-        'Property' => ['name','contact'],
+        'Invoice.year' => [
+            'name' => 'Year',
+            'select' => ['2017','2016','2015','2014'],
+            'operators' => ['eq','not_eq','gt','gt_eq','lt','lt_eq']
+            'group' => 'Invoice'
+        ]
     ],
 
     /**
@@ -160,9 +104,10 @@ $this->loadComponent('Yummy.YummySearch',[
 
     /**
      * Whether YummySearch UI will group columns under their 
-     * table using <optgroup> elements in the select element.
+     * table using <optgroup> elements in the select element. 
+     * You can also use custom groups.
      */
-    'selectGroups' => false, // (default: true)
+    'selectGroups' => true, // (default: false)
 ]);
 ```
 
