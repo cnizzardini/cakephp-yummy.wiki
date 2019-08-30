@@ -70,6 +70,11 @@ $this->loadComponent('Yummy.YummySearch',[
             'select' => ['2017','2016','2015','2014'],
             'operators' => ['eq','not_eq','gt','gt_eq','lt','lt_eq']
             'group' => 'Invoice'
+        ],
+        'Invoice.created' => [
+            'name' => 'Created',
+            'group' => 'Invoice',
+            'castToDate' => true, // forces the column to be casted to date (useful for date searches on datetime)
         ]
     ],
 
