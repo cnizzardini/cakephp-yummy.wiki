@@ -9,7 +9,7 @@ You must use [Cake Query Builder](https://book.cakephp.org/3.0/en/orm/query-buil
 Example:
 
 ```php
-// load component
+// Load component
 $this->loadComponent('Yummy.YummySearch',[
     'query' => $query,
     'allow' => [
@@ -18,6 +18,7 @@ $this->loadComponent('Yummy.YummySearch',[
     ]
 ]);
 
+// Your query doesn't change
 $query = $this->Invoices->find()->contain([
     'Customers',
     'Items' => [
@@ -25,10 +26,10 @@ $query = $this->Invoices->find()->contain([
     ]
 ]);
 
-// call search
+// Call YummySearch
 $q = $this->YummySearch->search($query);
     
-// call paginate
+// Pass the return Cake Query object into Paginator
 $results = $this->paginate($q);
 ```
 
