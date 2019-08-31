@@ -9,19 +9,19 @@ You must use [Cake Query Builder](https://book.cakephp.org/3.0/en/orm/query-buil
 Example:
 
 ```php
-$query = $this->Invoices->find()->contain([
-    'Customers',
-    'Items' => [
-        'ItemsCost'
-    ]
-]);
-
 // load component
 $this->loadComponent('Yummy.YummySearch',[
     'query' => $query,
     'allow' => [
         'Customers.email' => ['name' => 'Customer Email Address'],
         'Items.name' => ['name' => 'Item'],
+    ]
+]);
+
+$query = $this->Invoices->find()->contain([
+    'Customers',
+    'Items' => [
+        'ItemsCost'
     ]
 ]);
 
