@@ -29,7 +29,7 @@ $query = $this->Invoices->find()->contain([
 // Call YummySearch
 $q = $this->YummySearch->search($query);
     
-// Pass the return Cake Query object into Paginator
+// Pass the returned Cake Query object into Paginator
 $results = $this->paginate($q);
 ```
 
