@@ -68,7 +68,10 @@ $this->loadComponent('Yummy.YummySearch',[
         ],
         'Invoice.year' => [
             'name' => 'Year',
-            'select' => ['2017','2016','2015','2014'],
+            // for versions < 0.5.0
+            //'select' => ['2017','2016','2015'], 
+            // for versions >= 0.5.0
+            'select' => [2017 => '2017', 2016 => '2016', 2015 => '2015'], 
             'operators' => ['eq','not_eq','gt','gt_eq','lt','lt_eq']
             'group' => 'Invoice'
         ],
